@@ -1,0 +1,29 @@
+//
+//  Constants.swift
+//  SceneLog
+//
+//  Created by Metehan Gündüz on 10.11.2025.
+//
+
+import Foundation
+
+struct Constants {
+    
+    // TMDB API
+    struct TMDB {
+        static let apiKey = "BURAYA_SENİN_API_KEY_İNİ_YAZ"
+        static let baseURL = "https://api.themoviedb.org/3"
+        static let imageBaseURL = "https://image.tmdb.org/t/p"
+        
+        
+        static let popularMovies = "/movie/popular"
+        static let searchMovies = "/search/movie"
+        static let movieDetails = "/movie"
+    }
+    
+    
+    struct Firebase {
+        static let users = "users"
+        static let posts = "posts"
+    }
+}

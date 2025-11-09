@@ -43,7 +43,7 @@
 		E30A867C2EAEE04B009B4B18 /* Exceptions for "SceneLog" folder in "SceneLog" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				Resources/Info.plist,
 			);
 			target = E30A86502EAEE049009B4B18 /* SceneLog */;
 		};

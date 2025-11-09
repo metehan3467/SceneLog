@@ -12,6 +12,7 @@ import FirebaseAuth
 class LoginView: UIViewController {
 
     
+    @IBOutlet weak var mainLabel: UILabel!
     @IBOutlet weak var actionButton: UIButton!
     @IBOutlet weak var emailText: UITextField!
     @IBOutlet weak var confirmpasswordText: UITextField!
@@ -26,6 +27,16 @@ class LoginView: UIViewController {
         loginSegment.selectedSegmentIndex = 0
         segmentChanged(loginSegment)
         updateUI(for: 0)
+        view.backgroundColor = .black
+        let allTextFields = [emailText, passwordText, confirmpasswordText]
+
+        for tf in allTextFields {
+            tf?.layer.cornerRadius = 14
+            tf?.clipsToBounds = true
+            tf?.backgroundColor = .white
+            tf?.textColor = .black
+        }
+        mainLabel.font = UIFont.systemFont(ofSize: 65, weight: .bold)
     }
     
     func updateUI(for index: Int) {
