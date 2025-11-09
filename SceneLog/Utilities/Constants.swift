@@ -11,7 +11,7 @@ struct Constants {
     
     // TMDB API
     struct TMDB {
-        static let apiKey = "BURAYA_SENİN_API_KEY_İNİ_YAZ"
+        static let apiKey = "42fc087eeb8b6934984b5e9772e1dab8"
         static let baseURL = "https://api.themoviedb.org/3"
         static let imageBaseURL = "https://image.tmdb.org/t/p"
         

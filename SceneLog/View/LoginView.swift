@@ -10,7 +10,6 @@ import Firebase
 import FirebaseAuth
 
 class LoginView: UIViewController {
-
     
     @IBOutlet weak var mainLabel: UILabel!
     @IBOutlet weak var actionButton: UIButton!
@@ -20,6 +19,8 @@ class LoginView: UIViewController {
     @IBOutlet weak var formStackView: UIStackView!
     @IBOutlet weak var loginSegment: UISegmentedControl!
     
+    
+    private let firebaseService = FirebaseService.shared
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -41,16 +42,14 @@ class LoginView: UIViewController {
     
     func updateUI(for index: Int) {
         if index == 0 {
-            
+           
             confirmpasswordText.isHidden = true
             actionButton.setTitle("Login", for: .normal)
-            
             
             actionButton.removeTarget(nil, action: nil, for: .allEvents)
             actionButton.addTarget(self, action: #selector(loginAction), for: .touchUpInside)
             
         } else {
-            
             confirmpasswordText.isHidden = false
             actionButton.setTitle("Sign Up", for: .normal)
             
@@ -59,65 +58,92 @@ class LoginView: UIViewController {
         }
     }
     
-    @objc func loginAction(){
-        if emailText.text != "" && passwordText.text != "" {
-            
-            Auth.auth().signIn(withEmail: emailText.text!, password: passwordText.text!) { authdata, error in
-                
-                if error != nil {
-                    self.makeAlert(titleInput: "Error", messageInput: error?.localizedDescription ?? "Error")
-                }else {
-                    self.performSegue(withIdentifier: "toFeedVC", sender: nil)
-                }
-             }
-        }else {
-            makeAlert(titleInput: "Error", messageInput: "Email/Password")
-        }
-    }
-        
-    
-    @objc func signUpAction(){
-       
-        guard let password = passwordText.text,
-              let confirmPassword = confirmpasswordText.text else { return }
-
-        if password != confirmPassword {
-            makeAlert(titleInput: "Error", messageInput: "Passwords do not match.")
+    @objc func loginAction() {
+        // Boş alan kontrolü
+        guard let email = emailText.text, !email.isEmpty,
+              let password = passwordText.text, !password.isEmpty else {
+            makeAlert(titleInput: "Error", messageInput: "Email/Password boş olamaz")
             return
         }
         
+        // Loading göster (opsiyonel)
+        actionButton.isEnabled = false
+        actionButton.setTitle("Giriş yapılıyor...", for: .normal)
         
-        
-        if emailText.text != "" && passwordText.text != "" {
-            Auth.auth().createUser(withEmail: emailText.text!, password: passwordText.text!) { authdata, error in
-               
-                DispatchQueue.main.async {
-                    if error != nil {
-                        self.makeAlert(titleInput: "Error", messageInput: error?.localizedDescription ?? "Error")
-                    }else {
-                        self.performSegue(withIdentifier: "toFeedVC", sender: nil)
-                    }
-                }
+        // FirebaseService'i kullan
+        firebaseService.signIn(email: email, password: password) { [weak self] result in
+            
+            // Ana thread'de UI güncelle
+            DispatchQueue.main.async {
+                self?.actionButton.isEnabled = true
+                self?.actionButton.setTitle("Login", for: .normal)
                 
-             }
-        }else {
-            makeAlert(titleInput: "Error", messageInput: "Email/Password")
+                switch result {
+                case .success(let userId):
+                    // Başarılı giriş
+                    print("Giriş başarılı! User ID: \(userId)")
+                    self?.performSegue(withIdentifier: "toFeedVC", sender: nil)
+                    
+                case .failure(let error):
+                    // Hata durumu
+                    self?.makeAlert(titleInput: "Error", messageInput: error.localizedDescription)
+                }
+            }
         }
-        
     }
     
+    @objc func signUpAction() {
+        // Boş alan kontrolü
+        guard let email = emailText.text, !email.isEmpty,
+              let password = passwordText.text, !password.isEmpty,
+              let confirmPassword = confirmpasswordText.text, !confirmPassword.isEmpty else {
+            makeAlert(titleInput: "Error", messageInput: "Tüm alanları doldurun")
+            return
+        }
+        
+        // Şifre eşleşme kontrolü
+        if password != confirmPassword {
+            makeAlert(titleInput: "Error", messageInput: "Şifreler eşleşmiyor")
+            return
+        }
+        
+        // Kullanıcı adı iste (şimdilik email'den oluştur, sonra input eklersin)
+        let userName = email.components(separatedBy: "@").first ?? "User"
+        
+        // Loading göster
+        actionButton.isEnabled = false
+        actionButton.setTitle("Kayıt yapılıyor...", for: .normal)
+        
+        // FirebaseService'i kullan
+        firebaseService.signUp(email: email, password: password, userName: userName) { [weak self] result in
+            
+            // Ana thread'de UI güncelle
+            DispatchQueue.main.async {
+                self?.actionButton.isEnabled = true
+                self?.actionButton.setTitle("Sign Up", for: .normal)
+                
+                switch result {
+                case .success(let userId):
+                    // Başarılı kayıt
+                    print("Kayıt başarılı! User ID: \(userId)")
+                    self?.performSegue(withIdentifier: "toFeedVC", sender: nil)
+                    
+                case .failure(let error):
+                    // Hata durumu
+                    self?.makeAlert(titleInput: "Error", messageInput: error.localizedDescription)
+                }
+            }
+        }
+    }
     
     @IBAction func segmentChanged(_ sender: UISegmentedControl) {
         updateUI(for: sender.selectedSegmentIndex)
     }
-    func makeAlert(titleInput:String, messageInput:String){
-        
-        let alert = UIAlertController(title: titleInput, message: messageInput, preferredStyle: UIAlertController.Style.alert)
-        let okButton = UIAlertAction(title: "OK", style: UIAlertAction.Style.default, handler: nil)
+    
+    func makeAlert(titleInput: String, messageInput: String) {
+        let alert = UIAlertController(title: titleInput, message: messageInput, preferredStyle: .alert)
+        let okButton = UIAlertAction(title: "OK", style: .default, handler: nil)
         alert.addAction(okButton)
         self.present(alert, animated: true, completion: nil)
-        
     }
-
-
 }

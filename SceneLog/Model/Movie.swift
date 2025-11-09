@@ -7,7 +7,7 @@
 
 import Foundation
 
-// TMDB API'den gelen yanıt (liste halinde filmler)
+
 struct TMDBMovieResponse: Codable {
     let page: Int
     let results: [Movie]
@@ -22,7 +22,7 @@ struct TMDBMovieResponse: Codable {
     }
 }
 
-// Film modeli
+
 struct Movie: Codable, Identifiable {
     let id: Int
     let title: String
@@ -45,19 +45,19 @@ struct Movie: Codable, Identifiable {
         case genreIds = "genre_ids"
     }
     
-    // Poster URL'ini oluştur (w500 = orta boy poster)
+   
     var posterURL: URL? {
         guard let posterPath = posterPath else { return nil }
         return URL(string: "\(Constants.TMDB.imageBaseURL)/w500\(posterPath)")
     }
     
-    // Backdrop URL'ini oluştur (original = tam boyut)
+   
     var backdropURL: URL? {
         guard let backdropPath = backdropPath else { return nil }
         return URL(string: "\(Constants.TMDB.imageBaseURL)/original\(backdropPath)")
     }
     
-    // Yıl bilgisini çıkar (örn: "2024-11-10" -> "2024")
+   
     var releaseYear: String? {
         guard let releaseDate = releaseDate else { return nil }
         return String(releaseDate.prefix(4))
