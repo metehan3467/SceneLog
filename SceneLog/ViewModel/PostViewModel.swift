@@ -8,6 +8,7 @@
 
 
 import Foundation
+import FirebaseAuth
 
 class PostViewModel {
     
@@ -62,10 +63,10 @@ class PostViewModel {
             case .success(let user):
                 print("✅ User bulundu: \(user.userName)")
                 
-                // Post oluştur
+                let googleName = Auth.auth().currentUser?.displayName ?? user.userName
                 self?.firebaseService.createPost(
                     userId: userId,
-                    userName: user.userName,
+                    userName: googleName,
                     userProfileImage: user.profileImageURL,
                     movie: movie,
                     rating: rating,

@@ -11,6 +11,7 @@ import FirebaseAuth
 
 class LoginView: UIViewController {
 
+    @IBOutlet weak var googleButton: UIButton!
     @IBOutlet weak var mainLabel: UILabel!
     @IBOutlet weak var actionButton: UIButton!
     @IBOutlet weak var emailText: UITextField!
@@ -137,6 +138,20 @@ class LoginView: UIViewController {
         }
     }
     
+    @IBAction func googleClicked(_ sender: Any) {
+        GoogleAuthManager.shared.signIn(with: self) { [weak self] result in
+             switch result {
+             case .success:
+                 print("Google Login Success")
+                 self?.performSegue(withIdentifier: "toFeedVC", sender: nil)
+
+             case .failure(let error):
+                 self?.makeAlert(titleInput: "Google Login Error",
+                                 messageInput: error.localizedDescription)
+             }
+         }
+        
+    }
     @IBAction func segmentChanged(_ sender: UISegmentedControl) {
         updateUI(for: sender.selectedSegmentIndex)
     }

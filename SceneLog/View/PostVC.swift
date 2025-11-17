@@ -31,6 +31,8 @@ class PostVC: UIViewController {
         
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tapGesture.cancelsTouchesInView = false
+
          view.addGestureRecognizer(tapGesture)
     }
     
@@ -57,11 +59,14 @@ class PostVC: UIViewController {
             case .failure:
                 // User yoksa oluştur
                 print("⚠️ User bulunamadı, oluşturuluyor...")
+               
+                
+                let googleName = Auth.auth().currentUser?.displayName ?? "User"
                 
                 FirebaseService.shared.createUser(
                     userId: userId,
                     email: email,
-                    userName: "User_\(String(userId.prefix(5)))"
+                    userName: googleName
                 ) { createResult in
                     switch createResult {
                     case .success:

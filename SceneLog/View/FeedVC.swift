@@ -108,26 +108,7 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
         return 290
     }
     
-    // Cell'e tıklandığında (Like butonu için)
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        
-        // Like/Unlike işlemi
-        if let userId = currentUserId {
-            viewModel.toggleLike(at: indexPath.row, userId: userId) { result in
-                DispatchQueue.main.async {
-                    switch result {
-                    case .success:
-                        // Like/Unlike başarılı, sadece o cell'i güncelle
-                        tableView.reloadRows(at: [indexPath], with: .none)
-                        
-                    case .failure(let error):
-                        print("Like hatası: \(error.localizedDescription)")
-                    }
-                }
-            }
-        }
-    }
+
     
     // Empty State
     private var emptyStateLabel: UILabel?

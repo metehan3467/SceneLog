@@ -69,10 +69,20 @@
                                     <action selector="segmentChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="eh9-tH-pbw"/>
                                 </connections>
                             </segmentedControl>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Cinefy" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dzx-rL-Hiz">
-                                <rect key="frame" x="75" y="125" width="243" height="98"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="60"/>
+                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0P-EX-6mB">
+                                <rect key="frame" x="43" y="640" width="323" height="55"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="gray" title="Continue with Google">
+                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="16"/>
+                                    <color key="baseBackgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="googleClicked:" destination="BYZ-38-t0r" eventType="touchUpInside" id="aMD-nD-wKc"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SceneLog" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dzx-rL-Hiz">
+                                <rect key="frame" x="47" y="118" width="298" height="98"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="60"/>
                                 <color key="textColor" systemColor="systemRedColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
@@ -80,12 +90,20 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="dzx-rL-Hiz" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="4Cs-XO-iwX"/>
                             <constraint firstItem="8By-u5-JQT" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="43" id="BH9-TH-QTC"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="8By-u5-JQT" secondAttribute="bottom" constant="166" id="Frk-Sg-OG9"/>
+                            <constraint firstItem="q0P-EX-6mB" firstAttribute="leading" secondItem="8By-u5-JQT" secondAttribute="leading" id="Iq8-O0-A8S"/>
+                            <constraint firstItem="5OW-PM-DKX" firstAttribute="top" secondItem="dzx-rL-Hiz" secondAttribute="bottom" constant="47" id="KGx-hG-y5X"/>
                             <constraint firstItem="HXF-gY-Zbf" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="UhY-4W-gNm"/>
                             <constraint firstItem="8By-u5-JQT" firstAttribute="top" secondItem="5OW-PM-DKX" secondAttribute="bottom" constant="58" id="VIi-9h-Q5e"/>
+                            <constraint firstItem="dzx-rL-Hiz" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="47" id="Yh1-7p-ZoK"/>
+                            <constraint firstItem="q0P-EX-6mB" firstAttribute="top" secondItem="8By-u5-JQT" secondAttribute="bottom" constant="22" id="nbQ-qy-Pjh"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="8By-u5-JQT" secondAttribute="trailing" constant="27" id="pD9-92-eFp"/>
                             <constraint firstItem="HXF-gY-Zbf" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" constant="-0.66666666666666663" id="q2g-Kp-iLf"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="q0P-EX-6mB" secondAttribute="bottom" constant="89" id="sX4-co-e8D"/>
+                            <constraint firstItem="dzx-rL-Hiz" firstAttribute="centerX" secondItem="5OW-PM-DKX" secondAttribute="centerX" id="tOq-A2-QWW"/>
+                            <constraint firstItem="q0P-EX-6mB" firstAttribute="trailing" secondItem="8By-u5-JQT" secondAttribute="trailing" id="vb0-uf-1r1"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="vfu-oG-yIp">
@@ -96,6 +114,7 @@
                         <outlet property="confirmpasswordText" destination="xb8-wF-gkp" id="j1K-3O-76t"/>
                         <outlet property="emailText" destination="7MZ-g8-n0G" id="hvZ-em-vJk"/>
                         <outlet property="formStackView" destination="8By-u5-JQT" id="0DV-gK-Cru"/>
+                        <outlet property="googleButton" destination="q0P-EX-6mB" id="yFz-Ax-y90"/>
                         <outlet property="loginSegment" destination="5OW-PM-DKX" id="HU8-FI-ncr"/>
                         <outlet property="mainLabel" destination="dzx-rL-Hiz" id="Too-KI-yRs"/>
                         <outlet property="passwordText" destination="slp-gE-Dm9" id="frs-4C-dha"/>
@@ -145,12 +164,12 @@
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Y34-tI-Z0u">
                                                     <rect key="frame" x="0.0" y="0.0" width="110" height="147"/>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C3S-Nt-9b0">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C3S-Nt-9b0">
                                                     <rect key="frame" x="0.0" y="147" width="110" height="23"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="23" id="vn6-Cb-oy4"/>
                                                     </constraints>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="10"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
@@ -202,12 +221,12 @@
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="RXO-r5-2Wm" userLabel="Top Rated Image">
                                                     <rect key="frame" x="0.0" y="0.0" width="110" height="147"/>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="P9p-DL-i2n" userLabel="Top Rated Movie">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="P9p-DL-i2n" userLabel="Top Rated Movie">
                                                     <rect key="frame" x="0.0" y="147" width="110" height="23"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="23" id="1eM-zm-r3Q"/>
                                                     </constraints>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="10"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
