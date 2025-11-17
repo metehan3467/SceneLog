@@ -127,17 +127,21 @@ class MovieDetail: UIViewController, UICollectionViewDataSource, UICollectionVie
     @IBAction func addToListClicked(_ sender: Any) {
         guard let movie = movie else { return }
         
-        // favorilere ekle veya cikar
-        FavoritesManager.shared.toggleFavorite(movie: movie)
+        // FAVORİDE Mİ? ÖNCE BAK
+        if FavoritesManager.shared.isFavorite(movieID: movie.id) {
+            // ZATEN favoride → çıkar
+            FavoritesManager.shared.remove(movieID: movie.id)
+        } else {
+            // DEĞİL → ekle
+            FavoritesManager.shared.add(movie: movie)
+        }
         
-        // kullaniciya bilgi ver
-        let isFavorite = FavoritesManager.shared.isFavorite(movie: movie)
+        // YENİ DURUMU KONTROL ET
+        let isFavorite = FavoritesManager.shared.isFavorite(movieID: movie.id)
         
         if isFavorite {
-            // eklendi mesaji
             showAlert(title: "Added!", message: "\(movie.title) added to favorites")
         } else {
-            // cikarildi mesaji
             showAlert(title: "Removed!", message: "\(movie.title) removed from favorites")
         }
     }

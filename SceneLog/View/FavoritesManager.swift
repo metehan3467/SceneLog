@@ -1,46 +1,57 @@
-//
-//  FavoritesManager.swift
-//  SceneLog
-//
-//  Created by Metehan Gündüz on 14.11.2025.
-//
+import CoreData
 
-import Foundation
-
-class FavoritesManager {
+final class FavoritesManager {
     
     static let shared = FavoritesManager()
     private init() {}
     
-    // favori filmleri tutan array
-    private(set) var favoriteMovies: [Movie] = []
+    private let context = CoreDataStack.shared.context
     
-    // favorilere ekle
-    func addToFavorites(movie: Movie) {
-        // zaten varsa ekleme
-        if !favoriteMovies.contains(where: { $0.id == movie.id }) {
-            favoriteMovies.append(movie)
-            print("Film favorilere eklendi: \(movie.title)")
+    // MARK: - Add
+    
+    func add(movie: Movie) {
+        let entity = MovieEntity(context: context)
+        entity.movieID = Int64(movie.id)
+        entity.title = movie.title
+        
+        // Release year parse
+        if let date = movie.releaseDate, date.count >= 4 {
+            entity.releaseYear = String(date.prefix(4))
+        }
+        
+        entity.posterPath = movie.posterPath
+        
+        CoreDataStack.shared.saveContext()
+    }
+    
+    // MARK: - Remove
+    
+    func remove(movieID: Int) {
+        if let entity = fetchEntity(movieID: movieID) {
+            context.delete(entity)
+            CoreDataStack.shared.saveContext()
         }
     }
     
-    // favorilerden cikar
-    func removeFromFavorites(movie: Movie) {
-        favoriteMovies.removeAll { $0.id == movie.id }
-        print("Film favorilerden çıkarıldı: \(movie.title)")
+    // MARK: - Check
+    
+    func isFavorite(movieID: Int) -> Bool {
+        return fetchEntity(movieID: movieID) != nil
     }
     
-    // film favorilerde mi kontrol et
-    func isFavorite(movie: Movie) -> Bool {
-        return favoriteMovies.contains(where: { $0.id == movie.id })
+    // MARK: - Fetch
+    
+    func fetchFavorites() -> [MovieEntity] {
+        let request = MovieEntity.fetchRequest()
+        return (try? context.fetch(request)) ?? []
     }
     
-    // toggle - varsa cikar yoksa ekle
-    func toggleFavorite(movie: Movie) {
-        if isFavorite(movie: movie) {
-            removeFromFavorites(movie: movie)
-        } else {
-            addToFavorites(movie: movie)
-        }
+    // MARK: - Helper
+    
+    private func fetchEntity(movieID: Int) -> MovieEntity? {
+        let request = MovieEntity.fetchRequest()
+        request.predicate = NSPredicate(format: "movieID == %d", movieID)
+        request.fetchLimit = 1
+        return try? context.fetch(request).first
     }
 }

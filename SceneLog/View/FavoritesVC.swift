@@ -10,7 +10,8 @@ import UIKit
 class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
    
     @IBOutlet weak var favoritesTable: UITableView!
-    
+    private var favoriteMovies: [Movie] = []
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -24,11 +25,13 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
     // ekran her goruneceginde tabloyu yenile
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        favoritesTable.reloadData()
+        loadFavorites()
+
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        let count = FavoritesManager.shared.favoriteMovies.count
+        let count = favoriteMovies.count
+
         
         // eger favori yoksa mesaj goster
         if count == 0 {
@@ -39,13 +42,18 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
         
         return count
     }
-    
+    private func loadFavorites() {
+        let entities = FavoritesManager.shared.fetchFavorites()
+        favoriteMovies = entities.map { Movie(entity: $0) }
+        favoritesTable.reloadData()
+    }
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "favoritesCell", for: indexPath) as? favoritesCell else {
             return UITableViewCell()
         }
         
-        let movie = FavoritesManager.shared.favoriteMovies[indexPath.row]
+        let movie = favoriteMovies[indexPath.row]
         cell.configure(with: movie)
         cell.backgroundColor = .clear
         
@@ -60,7 +68,7 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         
-        let movie = FavoritesManager.shared.favoriteMovies[indexPath.row]
+        let movie = favoriteMovies[indexPath.row]
         
         // MovieDetail sayfasina git
         performSegue(withIdentifier: "toMovieDetail", sender: movie)
@@ -69,8 +77,10 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
     // kaydirarak silme ozelligi
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
-            let movie = FavoritesManager.shared.favoriteMovies[indexPath.row]
-            FavoritesManager.shared.removeFromFavorites(movie: movie)
+            let movie = favoriteMovies[indexPath.row]
+            FavoritesManager.shared.remove(movieID: movie.id)
+            favoriteMovies.remove(at: indexPath.row)
+
             tableView.deleteRows(at: [indexPath], with: .fade)
         }
     }

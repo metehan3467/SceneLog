@@ -78,4 +78,17 @@ struct Movie: Codable, Identifiable {
         guard let releaseDate = releaseDate else { return nil }
         return String(releaseDate.prefix(4))
     }
+    init(entity: MovieEntity) {
+        self.id = Int(entity.movieID)
+        self.title = entity.title ?? ""
+        self.overview = ""        
+        self.posterPath = entity.posterPath
+        self.backdropPath = nil
+        self.releaseDate = entity.releaseYear
+        self.voteAverage = 0
+        self.voteCount = 0
+        self.popularity = 0
+        self.genreIds = nil
+    }
+
 }
