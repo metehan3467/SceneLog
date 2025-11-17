@@ -56,7 +56,7 @@ class TMDBService {
             return
         }
         
-        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.searchMovies)?api_key=\(Constants.TMDB.apiKey)&query=\(encodedQuery)&page=\(page)&language=tr-TR"
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.searchMovies)?api_key=\(Constants.TMDB.apiKey)&query=\(encodedQuery)&page=\(page)&language=en-US"
         
         guard let url = URL(string: urlString) else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0)))
@@ -116,4 +116,65 @@ class TMDBService {
             
         }.resume()
     }
+    func fetchMovieCast(movieId: Int, completion: @escaping (Result<[CastMember], Error>) -> Void) {
+        
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.movieDetails)/\(movieId)/credits?api_key=\(Constants.TMDB.apiKey)&language=tr-TR"
+        
+        guard let url = URL(string: urlString) else {
+            completion(.failure(NSError(domain: "Invalid URL", code: 0)))
+            return
+        }
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            
+            guard let data = data else {
+                completion(.failure(NSError(domain: "No data", code: 0)))
+                return
+            }
+            
+            do {
+                let response = try JSONDecoder().decode(CreditsResponse.self, from: data)
+                completion(.success(response.cast))
+            } catch {
+                completion(.failure(error))
+            }
+            
+        }.resume()
+    }
+    func fetchTopRatedMovies(page: Int = 1, completion: @escaping (Result<[Movie], Error>) -> Void) {
+        
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.topRatedMovies)?api_key=\(Constants.TMDB.apiKey)&page=\(page)&language=en-US"
+
+        guard let url = URL(string: urlString) else {
+            completion(.failure(NSError(domain: "Invalid URL", code: 0)))
+            return
+        }
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+
+            guard let data = data else {
+                completion(.failure(NSError(domain: "No data", code: 0)))
+                return
+            }
+
+            do {
+                let response = try JSONDecoder().decode(TMDBMovieResponse.self, from: data)
+                completion(.success(response.results))
+            } catch {
+                completion(.failure(error))
+            }
+
+        }.resume()
+    }
+
 }

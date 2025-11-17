@@ -76,7 +76,7 @@ class FirebaseService {
     func createPost(userId: String, userName: String, userProfileImage: String?, movie: Movie, rating: Double, comment: String, completion: @escaping (Result<String, Error>) -> Void) {
         
         let post = Post(
-            id: nil, // Firestore otomatik oluşturacak
+            id: nil,
             userId: userId,
             userName: userName,
             userProfileImage: userProfileImage,
