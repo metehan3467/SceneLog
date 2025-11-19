@@ -1,7 +1,54 @@
-GoogleService-Info.plist
-Constants.swift
+# ─────────────────────────────
+# 👤 User-specific Xcode files
+# ─────────────────────────────
 xcuserdata/
 xcshareddata/
-DerivedData/
-.build/
 
+# ─────────────────────────────
+# 🛠 Xcode build files
+# ─────────────────────────────
+*.xcuserstate
+DerivedData/
+*.xcworkspace
+*.hmap
+
+# ─────────────────────────────
+# 📦 Swift Package Manager
+# ─────────────────────────────
+.build/
+# Packages/
+
+# ─────────────────────────────
+# 🔥 Firebase Secrets
+# ─────────────────────────────
+GoogleService-Info.plist
+
+# ─────────────────────────────
+# 🔑 API Keys
+# ─────────────────────────────
+Constants.swift
+
+# ─────────────────────────────
+# 📲 App binaries
+# ─────────────────────────────
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# ─────────────────────────────
+# 🧪 fastlane outputs (if used later)
+# ─────────────────────────────
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# ─────────────────────────────
+# 💾 Carthage
+# ─────────────────────────────
+Carthage/Build/
+
+# ─────────────────────────────
+# 🖼 Screenshots (opsiyonel — güvenli)
+# ─────────────────────────────
+# Screenshots/
