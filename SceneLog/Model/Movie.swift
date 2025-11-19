@@ -1,12 +1,4 @@
-//
-//  Movie.swift
-//  SceneLog
-//
-//  Created by Metehan Gündüz on 10.11.2025.
-//
-
 import Foundation
-
 
 struct TMDBMovieResponse: Codable {
     let page: Int
@@ -39,6 +31,15 @@ struct CastMember: Codable {
     }
 }
 
+struct GenreResponse: Codable {
+    let genres: [Genre]
+}
+
+struct Genre: Codable {
+    let id: Int
+    let name: String
+}
+
 struct Movie: Codable, Identifiable {
     let id: Int
     let title: String
@@ -50,9 +51,10 @@ struct Movie: Codable, Identifiable {
     let voteCount: Int
     let popularity: Double
     let genreIds: [Int]?
+    let genres: [Genre]?
     
     enum CodingKeys: String, CodingKey {
-        case id, title, overview, popularity
+        case id, title, overview, popularity, genres
         case posterPath = "poster_path"
         case backdropPath = "backdrop_path"
         case releaseDate = "release_date"
@@ -61,27 +63,31 @@ struct Movie: Codable, Identifiable {
         case genreIds = "genre_ids"
     }
     
-   
+    // Computed properties
+    var genreNames: String {
+        guard let genres = genres else { return "N/A" }
+        return genres.prefix(3).map { $0.name }.joined(separator: ", ")
+    }
+    
     var posterURL: URL? {
         guard let posterPath = posterPath else { return nil }
         return URL(string: "\(Constants.TMDB.imageBaseURL)/w500\(posterPath)")
     }
     
-   
     var backdropURL: URL? {
         guard let backdropPath = backdropPath else { return nil }
         return URL(string: "\(Constants.TMDB.imageBaseURL)/original\(backdropPath)")
     }
     
-   
     var releaseYear: String? {
         guard let releaseDate = releaseDate else { return nil }
         return String(releaseDate.prefix(4))
     }
+    
     init(entity: MovieEntity) {
         self.id = Int(entity.movieID)
         self.title = entity.title ?? ""
-        self.overview = ""        
+        self.overview = ""
         self.posterPath = entity.posterPath
         self.backdropPath = nil
         self.releaseDate = entity.releaseYear
@@ -89,6 +95,6 @@ struct Movie: Codable, Identifiable {
         self.voteCount = 0
         self.popularity = 0
         self.genreIds = nil
+        self.genres = nil
     }
-
 }

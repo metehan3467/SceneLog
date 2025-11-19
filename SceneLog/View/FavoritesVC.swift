@@ -63,7 +63,14 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 120
     }
-    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "toMovieDetail",
+           let movieDetailVC = segue.destination as? MovieDetail,
+           let movie = sender as? Movie {
+            // Movie bilgisini MovieDetail'e gönder
+            movieDetailVC.movie = movie
+        }
+    }
     // cell tiklandiginda detay sayfasina git
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)

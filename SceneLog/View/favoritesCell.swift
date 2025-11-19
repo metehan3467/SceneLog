@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SDWebImage
 
 class favoritesCell: UITableViewCell {
     
@@ -19,7 +20,7 @@ class favoritesCell: UITableViewCell {
         // gorsel ayarlar
         favoriteImage.layer.cornerRadius = 8
         favoriteImage.clipsToBounds = true
-        favoriteImage.contentMode = .scaleAspectFill
+        favoriteImage.contentMode = .scaleAspectFit
         
         favoriteNameLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         favoriteNameLabel.textColor = .white
@@ -32,27 +33,26 @@ class favoritesCell: UITableViewCell {
         super.setSelected(selected, animated: animated)
     }
     
-    // movie datasini cell e yukle
+
     func configure(with movie: Movie) {
-        favoriteNameLabel.text = movie.title
-        favoriteYear.text = movie.releaseYear ?? "N/A"
-        
-        // poster yukle
-        if let posterURL = movie.posterURL {
-            loadImage(from: posterURL)
-        } else {
-            favoriteImage.image = UIImage(systemName: "film")
-        }
-    }
+         favoriteNameLabel.text = movie.title
+         favoriteYear.text = movie.releaseYear ?? "N/A"
+         
+         if let posterURL = movie.posterURL {
+             favoriteImage.sd_setImage(
+                 with: posterURL,
+                 placeholderImage: UIImage(systemName: "film"),
+                 options: [.progressiveLoad, .retryFailed]
+             )
+         } else {
+             favoriteImage.image = UIImage(systemName: "film")
+         }
+     }
     
-    // resim yukleme fonksiyonu
-    private func loadImage(from url: URL) {
-        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-            if let data = data, let image = UIImage(data: data) {
-                DispatchQueue.main.async {
-                    self?.favoriteImage.image = image
-                }
-            }
-        }.resume()
-    }
+    override func prepareForReuse() {
+           super.prepareForReuse()
+           favoriteImage.sd_cancelCurrentImageLoad()
+           favoriteImage.image = nil
+       }
+ 
 }

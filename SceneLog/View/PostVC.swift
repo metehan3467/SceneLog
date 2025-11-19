@@ -16,6 +16,7 @@ class PostVC: UIViewController {
     @IBOutlet weak var rateBar: UISlider!
     @IBOutlet weak var postComment: UITextView!
     
+    @IBOutlet weak var ratingLabel: UILabel!
     // TableView için film arama sonuçları
     private var searchTableView: UITableView!
     private let viewModel = PostViewModel()
@@ -88,7 +89,7 @@ class PostVC: UIViewController {
         // Poster ayarları
         postImage.layer.cornerRadius = 10
         postImage.clipsToBounds = true
-        postImage.contentMode = .scaleAspectFit // Aspect Fill yerine Fit kullan
+        postImage.contentMode = .scaleAspectFit
         postImage.backgroundColor = .clear
         
         // Label ayarları
@@ -101,6 +102,13 @@ class PostVC: UIViewController {
         rateBar.maximumValue = 10
         rateBar.value = 5
         rateBar.tintColor = .systemBlue
+        
+        ratingLabel.text = "⭐️⭐️ 5.0"
+        ratingLabel.textColor = .white
+        ratingLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        ratingLabel.textAlignment = .center
+        ratingLabel.numberOfLines = 1
+        ratingLabel.lineBreakMode = .byWordWrapping
     }
     
     func setupTextField() {
@@ -236,6 +244,27 @@ class PostVC: UIViewController {
         }
     }
     
+    @IBAction func sliderChanged(_ sender: UISlider) {
+        // 0.5 adım yuvarlama
+           let steppedValue = round(sender.value * 2) / 2
+           sender.value = steppedValue
+
+           
+       
+        let fullStars = Int(steppedValue/2)          // tam sayı kadar yıldız
+        
+        
+        var starText = String(repeating: "⭐️", count: fullStars)
+        
+       
+        
+        // Label update
+        ratingLabel.text = "\(starText)  \(steppedValue)"
+
+           // Haptic feedback (her adımda tık hissi)
+           let generator = UIImpactFeedbackGenerator(style: .light)
+           generator.impactOccurred()
+    }
     func resetForm() {
         viewModel.selectedMovie = nil
         searchPostMovie.text = ""

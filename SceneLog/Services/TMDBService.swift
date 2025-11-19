@@ -11,46 +11,66 @@ class TMDBService {
     static let shared = TMDBService()
     private init() {}
     
+    
+    private func performRequest<T: Codable>(
+        url: URL,
+        completion: @escaping (Result<T, Error>) -> Void
+    ) {
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            
+            if let error = error {
+                DispatchQueue.main.async {
+                    completion(.failure(error))
+                }
+                return
+            }
+            
+            guard let data = data else {
+                DispatchQueue.main.async {
+                    completion(.failure(NSError(domain: "No data", code: 0)))
+                }
+                return
+            }
+            
+            
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    let decoded = try JSONDecoder().decode(T.self, from: data)
+                    DispatchQueue.main.async {
+                        completion(.success(decoded))
+                    }
+                } catch {
+                    DispatchQueue.main.async {
+                        completion(.failure(error))
+                    }
+                }
+            }
+        }.resume()
+    }
+    
    
     func fetchPopularMovies(page: Int = 1, completion: @escaping (Result<[Movie], Error>) -> Void) {
         
-        
-        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.popularMovies)?api_key=\(Constants.TMDB.apiKey)&page=\(page)&language=tr-TR"
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.popularMovies)?api_key=\(Constants.TMDB.apiKey)&page=\(page)&language=en-US"
         
         guard let url = URL(string: urlString) else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0)))
             return
         }
         
-       
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            
-            guard let data = data else {
-                completion(.failure(NSError(domain: "No data", code: 0)))
-                return
-            }
-            
-            
-            do {
-                let response = try JSONDecoder().decode(TMDBMovieResponse.self, from: data)
+        performRequest(url: url) { (result: Result<TMDBMovieResponse, Error>) in
+            switch result {
+            case .success(let response):
                 completion(.success(response.results))
-            } catch {
+            case .failure(let error):
                 completion(.failure(error))
             }
-            
-        }.resume()
+        }
     }
     
+    // Search movies
     func searchMovies(query: String, page: Int = 1, completion: @escaping (Result<[Movie], Error>) -> Void) {
         
-       
         guard let encodedQuery = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) else {
             completion(.failure(NSError(domain: "Invalid query", code: 0)))
             return
@@ -63,118 +83,66 @@ class TMDBService {
             return
         }
         
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            guard let data = data else {
-                completion(.failure(NSError(domain: "No data", code: 0)))
-                return
-            }
-            
-            do {
-                let response = try JSONDecoder().decode(TMDBMovieResponse.self, from: data)
+        performRequest(url: url) { (result: Result<TMDBMovieResponse, Error>) in
+            switch result {
+            case .success(let response):
                 completion(.success(response.results))
-            } catch {
+            case .failure(let error):
                 completion(.failure(error))
             }
-            
-        }.resume()
+        }
     }
     
-  
+    // Fetch movie details
     func fetchMovieDetails(movieId: Int, completion: @escaping (Result<Movie, Error>) -> Void) {
         
-        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.movieDetails)/\(movieId)?api_key=\(Constants.TMDB.apiKey)&language=tr-TR"
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.movieDetails)/\(movieId)?api_key=\(Constants.TMDB.apiKey)&language=en-US"
         
         guard let url = URL(string: urlString) else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0)))
             return
         }
         
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            guard let data = data else {
-                completion(.failure(NSError(domain: "No data", code: 0)))
-                return
-            }
-            
-            do {
-                let movie = try JSONDecoder().decode(Movie.self, from: data)
-                completion(.success(movie))
-            } catch {
-                completion(.failure(error))
-            }
-            
-        }.resume()
+        performRequest(url: url, completion: completion)
     }
+    
+    // Fetch movie cast
     func fetchMovieCast(movieId: Int, completion: @escaping (Result<[CastMember], Error>) -> Void) {
         
-        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.movieDetails)/\(movieId)/credits?api_key=\(Constants.TMDB.apiKey)&language=tr-TR"
+        let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.movieDetails)/\(movieId)/credits?api_key=\(Constants.TMDB.apiKey)&language=en-US"
         
         guard let url = URL(string: urlString) else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0)))
             return
         }
         
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            guard let data = data else {
-                completion(.failure(NSError(domain: "No data", code: 0)))
-                return
-            }
-            
-            do {
-                let response = try JSONDecoder().decode(CreditsResponse.self, from: data)
+        performRequest(url: url) { (result: Result<CreditsResponse, Error>) in
+            switch result {
+            case .success(let response):
                 completion(.success(response.cast))
-            } catch {
+            case .failure(let error):
                 completion(.failure(error))
             }
-            
-        }.resume()
+        }
     }
+    
+    // Fetch top rated movies
     func fetchTopRatedMovies(page: Int = 1, completion: @escaping (Result<[Movie], Error>) -> Void) {
         
         let urlString = "\(Constants.TMDB.baseURL)\(Constants.TMDB.topRatedMovies)?api_key=\(Constants.TMDB.apiKey)&page=\(page)&language=en-US"
-
+        
         guard let url = URL(string: urlString) else {
             completion(.failure(NSError(domain: "Invalid URL", code: 0)))
             return
         }
         
-        URLSession.shared.dataTask(with: url) { data, response, error in
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-
-            guard let data = data else {
-                completion(.failure(NSError(domain: "No data", code: 0)))
-                return
-            }
-
-            do {
-                let response = try JSONDecoder().decode(TMDBMovieResponse.self, from: data)
+        performRequest(url: url) { (result: Result<TMDBMovieResponse, Error>) in
+            switch result {
+            case .success(let response):
                 completion(.success(response.results))
-            } catch {
+            case .failure(let error):
                 completion(.failure(error))
             }
-
-        }.resume()
+        }
     }
-
 }

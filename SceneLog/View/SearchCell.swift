@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SDWebImage
 
 class SearchCell: UICollectionViewCell {
     
@@ -28,30 +29,24 @@ class SearchCell: UICollectionViewCell {
     
     // MARK: - Configure Cell
     func configure(with movie: Movie) {
-        movieTitle.text = movie.title
-        
-        if let posterURL = movie.posterURL {
-            loadImage(from: posterURL)
-        } else {
-            movieImage.image = UIImage(named: "placeholder")
-        }
-    }
+           movieTitle.text = movie.title
+           
+           if let posterURL = movie.posterURL {
+               movieImage.sd_setImage(
+                   with: posterURL,
+                   placeholderImage: UIImage(named: "placeholder"),
+                   options: [.progressiveLoad, .retryFailed]
+               )
+           } else {
+               movieImage.image = UIImage(named: "placeholder")
+           }
+       }
     
-    // MARK: - Load Image
-    private func loadImage(from url: URL) {
-        URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
-            if let data = data, let image = UIImage(data: data) {
-                DispatchQueue.main.async {
-                    self?.movieImage.image = image
-                }
-            }
-        }.resume()
-    }
-    
-    // MARK: - Prepare for reuse
     override func prepareForReuse() {
-        super.prepareForReuse()
-        movieImage.image = nil
-        movieTitle.text = nil
-    }
+           super.prepareForReuse()
+           movieImage.sd_cancelCurrentImageLoad()
+           movieImage.image = nil
+           movieTitle.text = nil
+       }
+    
 }

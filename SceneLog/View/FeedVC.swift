@@ -14,8 +14,7 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     // ViewModel instance'ı
     private let viewModel = FeedViewModel()
     
-    // Şu anki kullanıcı ID'si
-    private var currentUserId: String?
+   
     
     // Refresh Control
     private let refreshControl = UIRefreshControl()
@@ -26,14 +25,16 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
         feedTable.delegate = self
         feedTable.dataSource = self
         feedTable.separatorStyle = .none
-        view.backgroundColor = UIColor(white: 0.08, alpha: 1)
-        feedTable.backgroundColor = UIColor(white: 0.08, alpha: 1)
         
-        // Refresh Control ekle
+        // Daha koyu ve modern arka plan
+        view.backgroundColor = UIColor(white: 0.05, alpha: 1)
+        feedTable.backgroundColor = UIColor(white: 0.05, alpha: 1)
+        
+        // TableView'e padding ekle
+        feedTable.contentInset = UIEdgeInsets(top: 8, left: 0, bottom: 8, right: 0)
+        
         setupRefreshControl()
         
-        // Kullanıcı ID'sini al
-        currentUserId = FirebaseService.shared.getCurrentUserId()
         
         navigationController?.navigationBar.topItem?.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: UIBarButtonItem.SystemItem.add, target: self, action: #selector(addButtonClicked))
     }
@@ -99,13 +100,14 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
             cell.configure(with: post) // Cell'i configure et
         }
         
-        cell.backgroundColor = UIColor(white: 0.08, alpha: 1)
+        cell.backgroundColor = .clear
+        cell.selectionStyle = .none
         
         return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 290
+        return 320
     }
     
 
@@ -116,17 +118,19 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     func showEmptyState() {
         if emptyStateLabel == nil {
             let label = UILabel()
-            label.text = "Henüz post yok\nİlk postu sen paylaş! 🎬"
+            label.text = "🎬 Henüz post yok\n\nİlk film yorumunu sen paylaş!"
             label.textAlignment = .center
-            label.textColor = .lightGray
+            label.textColor = UIColor(white: 0.5, alpha: 1)
             label.numberOfLines = 0
-            label.font = UIFont.systemFont(ofSize: 18, weight: .medium)
+            label.font = UIFont.systemFont(ofSize: 17, weight: .medium)
             label.translatesAutoresizingMaskIntoConstraints = false
             
             view.addSubview(label)
             NSLayoutConstraint.activate([
                 label.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-                label.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+                label.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+                label.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+                label.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -40)
             ])
             
             emptyStateLabel = label

@@ -17,10 +17,11 @@ struct Post: Codable, Identifiable {
     let movieId: Int
     let movieTitle: String
     let moviePoster: String?
+    let movieBackdrop: String?
     let rating: Double // 0.0 - 10.0 arası
     let comment: String
     let timestamp: Timestamp
-    var likes: [String] // Beğenen kullanıcıların ID'leri
+   
     
     enum CodingKeys: String, CodingKey {
         case id
@@ -33,7 +34,7 @@ struct Post: Codable, Identifiable {
         case rating
         case comment
         case timestamp
-        case likes
+        case movieBackdrop
     }
     
     
@@ -58,13 +59,5 @@ struct Post: Codable, Identifiable {
         }
     }
     
-    // Kullanıcı bu postu beğenmiş mi?
-    func isLikedBy(userId: String) -> Bool {
-        return likes.contains(userId)
-    }
     
-    // Beğeni sayısı
-    var likeCount: Int {
-        return likes.count
-    }
 }

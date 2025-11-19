@@ -39,14 +39,15 @@ final class FavoritesManager {
         return fetchEntity(movieID: movieID) != nil
     }
     
-    // MARK: - Fetch
+    
     
     func fetchFavorites() -> [MovieEntity] {
-        let request = MovieEntity.fetchRequest()
-        return (try? context.fetch(request)) ?? []
-    }
+           let request = MovieEntity.fetchRequest()
+           request.sortDescriptors = [NSSortDescriptor(key: "movieID", ascending: false)]
+           request.returnsObjectsAsFaults = false
+           return (try? context.fetch(request)) ?? []
+       }
     
-    // MARK: - Helper
     
     private func fetchEntity(movieID: Int) -> MovieEntity? {
         let request = MovieEntity.fetchRequest()

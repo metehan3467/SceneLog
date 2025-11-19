@@ -83,10 +83,12 @@ class FirebaseService {
             movieId: movie.id,
             movieTitle: movie.title,
             moviePoster: movie.posterPath,
+            movieBackdrop: movie.backdropPath,
+            
             rating: rating,
             comment: comment,
             timestamp: Timestamp(date: Date()),
-            likes: []
+        
         )
         
         var ref: DocumentReference? 
@@ -104,7 +106,7 @@ class FirebaseService {
           }
     }
     
-    // Feed'deki tüm postları getir (timestamp'e göre sıralı)
+    // Feed'deki tüm postları getir
     func fetchPosts(limit: Int = 20, completion: @escaping (Result<[Post], Error>) -> Void) {
         
         db.collection(Constants.Firebase.posts)
@@ -130,66 +132,9 @@ class FirebaseService {
             }
     }
     
-    // Belirli bir kullanıcının postlarını getir
-    func fetchUserPosts(userId: String, completion: @escaping (Result<[Post], Error>) -> Void) {
-        
-        db.collection(Constants.Firebase.posts)
-            .whereField("userId", isEqualTo: userId)
-            .order(by: "timestamp", descending: true)
-            .getDocuments { snapshot, error in
-                
-                if let error = error {
-                    completion(.failure(error))
-                    return
-                }
-                
-                guard let documents = snapshot?.documents else {
-                    completion(.failure(NSError(domain: "No documents", code: 0)))
-                    return
-                }
-                
-                let posts = documents.compactMap { doc -> Post? in
-                    try? doc.data(as: Post.self)
-                }
-                
-                completion(.success(posts))
-            }
-    }
+   
     
-    // Post'a like/unlike
-    func toggleLike(postId: String, userId: String, completion: @escaping (Result<Void, Error>) -> Void) {
-        
-        let postRef = db.collection(Constants.Firebase.posts).document(postId)
-        
-        postRef.getDocument { snapshot, error in
-            
-            if let error = error {
-                completion(.failure(error))
-                return
-            }
-            
-            guard let snapshot = snapshot, var post = try? snapshot.data(as: Post.self) else {
-                completion(.failure(NSError(domain: "Post not found", code: 404)))
-                return
-            }
-            
-            // Zaten beğenmişse kaldır, yoksa ekle
-            if post.isLikedBy(userId: userId) {
-                post.likes.removeAll { $0 == userId }
-            } else {
-                post.likes.append(userId)
-            }
-            
-            // Firestore'u güncelle
-            postRef.updateData(["likes": post.likes]) { error in
-                if let error = error {
-                    completion(.failure(error))
-                } else {
-                    completion(.success(()))
-                }
-            }
-        }
-    }
+   
     // MARK: - Authentication
 
     // Login işlemi
