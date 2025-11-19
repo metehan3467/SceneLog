@@ -14,6 +14,10 @@
 		E30A86AE2EAFA762009B4B18 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = E30A86AD2EAFA762009B4B18 /* FirebaseDatabase */; };
 		E30A86B02EAFA762009B4B18 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = E30A86AF2EAFA762009B4B18 /* FirebaseFirestore */; };
 		E30A86B22EAFA762009B4B18 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = E30A86B12EAFA762009B4B18 /* FirebaseStorage */; };
+		E33EB9442ECBC46200C7EA3A /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = E33EB9432ECBC46200C7EA3A /* GoogleSignIn */; };
+		E33EB9462ECBC46200C7EA3A /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = E33EB9452ECBC46200C7EA3A /* GoogleSignInSwift */; };
+		E33EBAB72ECD3DAA00C7EA3A /* SDWebImage in Frameworks */ = {isa = PBXBuildFile; productRef = E33EBAB62ECD3DAA00C7EA3A /* SDWebImage */; };
+		E33EBAB92ECD3DAA00C7EA3A /* SDWebImageMapKit in Frameworks */ = {isa = PBXBuildFile; productRef = E33EBAB82ECD3DAA00C7EA3A /* SDWebImageMapKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,10 +79,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E33EB9462ECBC46200C7EA3A /* GoogleSignInSwift in Frameworks */,
 				E30A86AE2EAFA762009B4B18 /* FirebaseDatabase in Frameworks */,
+				E33EB9442ECBC46200C7EA3A /* GoogleSignIn in Frameworks */,
 				E30A86A62EAFA762009B4B18 /* FirebaseAnalytics in Frameworks */,
+				E33EBAB72ECD3DAA00C7EA3A /* SDWebImage in Frameworks */,
 				E30A86AA2EAFA762009B4B18 /* FirebaseAuthCombine-Community in Frameworks */,
 				E30A86AC2EAFA762009B4B18 /* FirebaseCore in Frameworks */,
+				E33EBAB92ECD3DAA00C7EA3A /* SDWebImageMapKit in Frameworks */,
 				E30A86B22EAFA762009B4B18 /* FirebaseStorage in Frameworks */,
 				E30A86A82EAFA762009B4B18 /* FirebaseAuth in Frameworks */,
 				E30A86B02EAFA762009B4B18 /* FirebaseFirestore in Frameworks */,
@@ -149,6 +157,10 @@
 				E30A86AD2EAFA762009B4B18 /* FirebaseDatabase */,
 				E30A86AF2EAFA762009B4B18 /* FirebaseFirestore */,
 				E30A86B12EAFA762009B4B18 /* FirebaseStorage */,
+				E33EB9432ECBC46200C7EA3A /* GoogleSignIn */,
+				E33EB9452ECBC46200C7EA3A /* GoogleSignInSwift */,
+				E33EBAB62ECD3DAA00C7EA3A /* SDWebImage */,
+				E33EBAB82ECD3DAA00C7EA3A /* SDWebImageMapKit */,
 			);
 			productName = SceneLog;
 			productReference = E30A86512EAEE049009B4B18 /* SceneLog.app */;
@@ -215,6 +227,7 @@
 					};
 					E30A86692EAEE04B009B4B18 = {
 						CreatedOnToolsVersion = 26.0.1;
+						LastSwiftMigration = 2600;
 						TestTargetID = E30A86502EAEE049009B4B18;
 					};
 					E30A86732EAEE04B009B4B18 = {
@@ -234,6 +247,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				E30A86A42EAFA762009B4B18 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				E33EB9422ECBC46200C7EA3A /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				E33EBAB52ECD3DAA00C7EA3A /* XCRemoteSwiftPackageReference "SDWebImage" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E30A86522EAEE049009B4B18 /* Products */;
@@ -324,6 +339,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -357,6 +373,7 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -498,6 +515,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -508,6 +526,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -519,6 +538,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -624,6 +644,22 @@
 				minimumVersion = 12.4.0;
 			};
 		};
+		E33EB9422ECBC46200C7EA3A /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+		E33EBAB52ECD3DAA00C7EA3A /* XCRemoteSwiftPackageReference "SDWebImage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SDWebImage/SDWebImage.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.21.3;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -661,6 +697,26 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E30A86A42EAFA762009B4B18 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseStorage;
+		};
+		E33EB9432ECBC46200C7EA3A /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E33EB9422ECBC46200C7EA3A /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		E33EB9452ECBC46200C7EA3A /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E33EB9422ECBC46200C7EA3A /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+		E33EBAB62ECD3DAA00C7EA3A /* SDWebImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E33EBAB52ECD3DAA00C7EA3A /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImage;
+		};
+		E33EBAB82ECD3DAA00C7EA3A /* SDWebImageMapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E33EBAB52ECD3DAA00C7EA3A /* XCRemoteSwiftPackageReference "SDWebImage" */;
+			productName = SDWebImageMapKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

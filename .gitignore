@@ -1,0 +1,7 @@
+GoogleService-Info.plist
+Constants.swift
+xcuserdata/
+xcshareddata/
+DerivedData/
+.build/
+
