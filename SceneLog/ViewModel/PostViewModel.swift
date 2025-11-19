@@ -1,24 +1,21 @@
-//
-//  PostViewModel.swift
-//  SceneLog
-//
-//  Created by Metehan Gündüz on 10.11.2025.
-//
-
-
-
 import Foundation
 import FirebaseAuth
 
 class PostViewModel {
     
-    private let tmdbService = TMDBService.shared
-    private let firebaseService = FirebaseService.shared
+    var firebaseService: FirebaseServiceProtocol
+    var tmdbService: TMDBServiceProtocol
+
+
+    init(firebaseService: FirebaseServiceProtocol = FirebaseService.shared,
+         tmdbService: TMDBServiceProtocol = TMDBService.shared) {
+        self.firebaseService = firebaseService
+        self.tmdbService = tmdbService
+    }
     
     var searchResults: [Movie] = []
     var selectedMovie: Movie?
     
-    // Film ara
     func searchMovies(query: String, completion: @escaping (Result<Void, Error>) -> Void) {
         guard !query.isEmpty else {
             searchResults = []
@@ -26,7 +23,7 @@ class PostViewModel {
             return
         }
         
-        tmdbService.searchMovies(query: query) { [weak self] result in
+        tmdbService.searchMovies(query: query, page: 1) { [weak self] result in
             switch result {
             case .success(let movies):
                 self?.searchResults = movies
@@ -37,7 +34,6 @@ class PostViewModel {
         }
     }
     
-    // Post oluştur
     func createPost(rating: Double, comment: String, completion: @escaping (Result<String, Error>) -> Void) {
         
         guard let movie = selectedMovie else {
@@ -49,20 +45,15 @@ class PostViewModel {
             let error = NSError(
                 domain: "AuthError",
                 code: 401,
-                userInfo: [NSLocalizedDescriptionKey: "Lütfen önce giriş yapın"]
+                userInfo: [NSLocalizedDescriptionKey: "Please login first!"]
             )
             completion(.failure(error))
             return
         }
         
-        print("🔍 User ID: \(userId)")
-        
-        // Önce user bilgilerini çek
         firebaseService.fetchUser(userId: userId) { [weak self] result in
             switch result {
             case .success(let user):
-                print("✅ User bulundu: \(user.userName)")
-                
                 let googleName = Auth.auth().currentUser?.displayName ?? user.userName
                 self?.firebaseService.createPost(
                     userId: userId,
@@ -76,13 +67,10 @@ class PostViewModel {
                 }
                 
             case .failure(let error):
-                print("❌ User bulunamadı: \(error.localizedDescription)")
-                
-                // Eğer user bulunamazsa, default değerlerle oluştur
                 let defaultError = NSError(
                     domain: "UserError",
                     code: 404,
-                    userInfo: [NSLocalizedDescriptionKey: "Kullanıcı profili bulunamadı. Lütfen profil ayarlarınızı tamamlayın."]
+                    userInfo: [NSLocalizedDescriptionKey: "User profile couldn't find"]
                 )
                 completion(.failure(defaultError))
             }

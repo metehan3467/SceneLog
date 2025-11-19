@@ -6,23 +6,23 @@ final class CoreDataStack {
 
     private init() {}
 
-    // Persistent Container (Database motoru)
+    // Persistent Container (Database engine)
     lazy var persistentContainer: NSPersistentContainer = {
         let container = NSPersistentContainer(name: "SceneLog")
         container.loadPersistentStores { _, error in
             if let error = error {
-                fatalError("❌ CoreData yüklenirken hata oluştu: \(error)")
+                fatalError("❌ Error loading CoreData: \(error)")
             }
         }
         return container
     }()
 
-    // Ana context (CRUD işlemlerini bununla yapıyoruz)
+    // Main context (Used for CRUD operations)
     var context: NSManagedObjectContext {
         return persistentContainer.viewContext
     }
 
-    // Kaydetme fonksiyonu
+    // Save function
     func saveContext() {
         let context = persistentContainer.viewContext
 

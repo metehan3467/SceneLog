@@ -8,31 +8,34 @@ import FirebaseAuth
 
 class ProfileViewModel {
 
-    private let firebaseService = FirebaseService.shared
+    var firebaseService: FirebaseServiceProtocol
+    init(firebaseService: FirebaseServiceProtocol = FirebaseService.shared) {
+        self.firebaseService = firebaseService
+    }
 
     private(set) var user: User?
     var onUserLoaded: (() -> Void)?
 
-    // Ekranda göstereceğimiz isim
+    // Name to display on the screen
     var displayName: String {
         if let authName = Auth.auth().currentUser?.displayName,
            !authName.isEmpty {
-            // Google'dan gelen isim
+            // Name coming from Google
             return authName
         }
-        // Email/password ile kayıtlı kullanıcılar için
+        // For email/password registered users
         return user?.userName ?? "User"
     }
 
-    // Ekranda göstereceğimiz mail
+    // Email to display on screen
     var email: String {
         return Auth.auth().currentUser?.email ?? user?.email ?? ""
     }
 
     func loadUser() {
         guard let currentUserId = firebaseService.getCurrentUserId() else {
-            print("❌ Kullanıcı ID yok")
-            onUserLoaded?()   // yine de VC'yi tetikle
+            print("❌ No user ID")
+            onUserLoaded?()
             return
         }
 
@@ -43,8 +46,8 @@ class ProfileViewModel {
                 self?.onUserLoaded?()
 
             case .failure(let error):
-                print("❌ Kullanıcı verisi alınamadı:", error.localizedDescription)
-                // Firestore'da user yoksa bile en azından Auth'tan gelen veriyi gösterelim
+                print("❌ Failed to fetch user data:", error.localizedDescription)
+                // Even if the user is not in Firestore, show at least Auth info
                 self?.onUserLoaded?()
             }
         }

@@ -75,10 +75,10 @@ class MovieDetail: UIViewController, UICollectionViewDataSource, UICollectionVie
         }
     }
     func setupUI() {
-        // Background
+       
         view.backgroundColor = UIColor(white: 0.08, alpha: 1)
         
-        // Poster Image
+     
         detailPoster.layer.cornerRadius = 12
         detailPoster.clipsToBounds = true
         detailPoster.contentMode = .scaleAspectFill
@@ -87,35 +87,34 @@ class MovieDetail: UIViewController, UICollectionViewDataSource, UICollectionVie
         detailPoster.layer.shadowOffset = CGSize(width: 0, height: 4)
         detailPoster.layer.shadowRadius = 8
         
-        // Movie Name
+   
         detailMovieName.font = UIFont.systemFont(ofSize: 28, weight: .bold)
         detailMovieName.textColor = .white
         detailMovieName.numberOfLines = 2
         
-        // Duration Label
+   
         durationLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         durationLabel.textColor = UIColor(white: 0.7, alpha: 1)
         
-        // Release Year
+   
         releaseYearLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         releaseYearLabel.textColor = UIColor(white: 0.7, alpha: 1)
         
-        // Movie Type
         movieTypeLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         movieTypeLabel.textColor = UIColor(white: 0.7, alpha: 1)
         
-        // Rate Label
+     
         rateLabel.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         rateLabel.textColor = UIColor(red: 1.0, green: 0.84, blue: 0.0, alpha: 1) // Altın sarısı
         
     
-        // Description
+
         descriptionLabel.numberOfLines = 0
         descriptionLabel.font = UIFont.systemFont(ofSize: 15, weight: .regular)
         descriptionLabel.textColor = UIColor(white: 0.75, alpha: 1)
         descriptionLabel.lineBreakMode = .byWordWrapping
         
-        // Casting Title
+       
         castingTitle.text = "Cast"
         castingTitle.font = UIFont.systemFont(ofSize: 22, weight: .bold)
         castingTitle.textColor = .white
@@ -136,7 +135,7 @@ class MovieDetail: UIViewController, UICollectionViewDataSource, UICollectionVie
            }
         
         
-        // Backdrop resmi yükle
+        // Load backdrop image
         if let backdropURL = movie.backdropURL {
             loadImage(from: backdropURL, into: detailPoster)
         } else if let posterURL = movie.posterURL {
@@ -144,7 +143,7 @@ class MovieDetail: UIViewController, UICollectionViewDataSource, UICollectionVie
         }
     }
     
-    // Resim yükleme
+    
     private func loadImage(from url: URL, into imageView: UIImageView) {
         URLSession.shared.dataTask(with: url) { data, response, error in
             if let data = data, let image = UIImage(data: data) {

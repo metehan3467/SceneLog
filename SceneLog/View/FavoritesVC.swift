@@ -67,21 +67,21 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
         if segue.identifier == "toMovieDetail",
            let movieDetailVC = segue.destination as? MovieDetail,
            let movie = sender as? Movie {
-            // Movie bilgisini MovieDetail'e gönder
+            
             movieDetailVC.movie = movie
         }
     }
-    // cell tiklandiginda detay sayfasina git
+   
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         
         let movie = favoriteMovies[indexPath.row]
         
-        // MovieDetail sayfasina git
+       
         performSegue(withIdentifier: "toMovieDetail", sender: movie)
     }
     
-    // kaydirarak silme ozelligi
+    
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
             let movie = favoriteMovies[indexPath.row]
@@ -105,7 +105,7 @@ class FavoritesVC: UIViewController, UITableViewDataSource, UITableViewDelegate 
         favoritesTable.backgroundView = emptyLabel
     }
     
-    // bos mesaji gizle
+
     private func hideEmptyMessage() {
         favoritesTable.backgroundView = nil
     }

@@ -30,7 +30,7 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         
         popularCollection.delegate = self
         popularCollection.dataSource = self
-        searchText.delegate = self
+       
         setupSearchTableView()
         
         
@@ -49,61 +49,62 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
             DispatchQueue.main.async {
                 switch result {
                 case .success:
-                    // Başarılı, collection'ı yenile
+                    // Success – reload collection
                     self?.popularCollection.reloadData()
-                    
+
                 case .failure(let error):
-                    // Hata göster
-                    print("Popular filmler yüklenemedi: \(error.localizedDescription)")
-                    self?.showAlert(title: "Error", message: "Filmler yüklenemedi")
+                    // Show error
+                    print("Failed to load popular movies: \(error.localizedDescription)")
+                    self?.showAlert(title: "Error", message: "Failed to load movies.")
                 }
             }
         }
     }
+
     func loadTopRatedMovies() {
         viewModel.fetchTopRatedMovies { [weak self] result in
             DispatchQueue.main.async {
                 switch result {
                 case .success:
-                    // Başarılı, collection'ı yenile
+                    // Success – reload collection
                     self?.topRatedCollection.reloadData()
-                    
+
                 case .failure(let error):
-                    // Hata göster
-                    print("Top rated filmler yüklenemedi: \(error.localizedDescription)")
-                    self?.showAlert(title: "Error", message: "Filmler yüklenemedi")
+                    // Show error
+                    print("Failed to load top rated movies: \(error.localizedDescription)")
+                    self?.showAlert(title: "Error", message: "Failed to load movies.")
                 }
             }
         }
     }
-    
-    // Film ara (TextField değişince)
+
+    // Search movies (TextField did change)
     func searchMovies(query: String) {
-        // Arama yapılıyor mu kontrol et
+        // If query is empty, stop searching
         if query.isEmpty {
             viewModel.isSearching = false
             popularTitle.text = "Popular Movies"
             popularCollection.reloadData()
             return
         }
-        
-        popularTitle.text = "Arama Sonuçları"
-        
+
+        popularTitle.text = "Search Results"
+
         viewModel.searchMovies(query: query) { [weak self] result in
             DispatchQueue.main.async {
                 switch result {
                 case .success:
-                    // Arama başarılı
+                    // Search succeeded
                     self?.popularCollection.reloadData()
-                    
+
                 case .failure(let error):
-                    // Hata göster
-                    print("Arama hatası: \(error.localizedDescription)")
+                    // Show error
+                    print("Search error: \(error.localizedDescription)")
                 }
             }
         }
     }
-    
+
     // MARK: - CollectionView DataSource
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -166,7 +167,7 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         searchTableView.isUserInteractionEnabled = true
         
         view.addSubview(searchTableView)
-        view.bringSubviewToFront(searchTableView)  // TableView en üste gelsin
+        view.bringSubviewToFront(searchTableView)
         view.bringSubviewToFront(searchText)
         
         
@@ -194,7 +195,7 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         searchText.delegate = self
         searchText.addTarget(self, action: #selector(searchTextChanged), for: .editingChanged)
         searchText.placeholder = "Film ara..."
-        searchText.backgroundColor = UIColor(white: 0, alpha: 1)
+        searchText.backgroundColor = UIColor(white: 0.12, alpha: 1)
         searchText.textColor = .white
         searchText.layer.cornerRadius = 8
         
@@ -225,9 +226,9 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
                         self?.searchTableView.isHidden = isEmpty
                         self?.searchTableView.reloadData()
                         
-                        // ÖNEMLİ: Collection'ı da güncelle
+                       
                         if !isEmpty {
-                            self?.popularTitle.text = "Arama Sonuçları"
+                            self?.popularTitle.text = "Search Results"
                             self?.popularCollection.reloadData()
                             
                         }
@@ -248,7 +249,7 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         if segue.identifier == "toMovieDetail",
            let movieDetailVC = segue.destination as? MovieDetail,
            let movie = sender as? Movie {
-            // Movie bilgisini MovieDetail'e gönder
+         
             movieDetailVC.movie = movie
         }
     }
@@ -271,7 +272,7 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         topRatedCollection.backgroundColor = UIColor(white: 0.08, alpha: 1)
     }
     
-    // Alert göster
+ 
     func showAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
         let okButton = UIAlertAction(title: "OK", style: .default, handler: nil)
@@ -305,18 +306,18 @@ class SearchVC: UIViewController, UICollectionViewDataSource, UICollectionViewDe
         let movie = viewModel.searchResults[indexPath.row]
         tableView.deselectRow(at: indexPath, animated: true)
         
-        // Search durumunu sıfırla
+        // Reset search state
         searchText.text = ""
         viewModel.isSearching = false
         searchTableView.isHidden = true
         
-        // Popular Movies'e geri dön
+        // Back to Popular Movies
         popularTitle.text = "Popular Movies"
         popularCollection.reloadData()
         
         print("✅ Selected movie: \(movie.title)")
         
-        // Movie detail'e git
+  
         DispatchQueue.main.async {
             self.performSegue(withIdentifier: "toMovieDetail", sender: movie)
         }

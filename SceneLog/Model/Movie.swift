@@ -53,6 +53,8 @@ struct Movie: Codable, Identifiable {
     let genreIds: [Int]?
     let genres: [Genre]?
     
+    
+    
     enum CodingKeys: String, CodingKey {
         case id, title, overview, popularity, genres
         case posterPath = "poster_path"

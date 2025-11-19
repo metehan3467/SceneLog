@@ -9,12 +9,15 @@ import Foundation
 
 class FeedViewModel {
     
-    private let firebaseService = FirebaseService.shared
+    var firebaseService: FirebaseServiceProtocol
+    init(firebaseService: FirebaseServiceProtocol = FirebaseService.shared) {
+        self.firebaseService = firebaseService
+    }
     
-    // Feed'deki postlar
+ 
     var posts: [Post] = []
     
-    // Post'ları getir
+  
     func fetchPosts(completion: @escaping (Result<Void, Error>) -> Void) {
         
         firebaseService.fetchPosts(limit: 20) { [weak self] result in
@@ -28,17 +31,14 @@ class FeedViewModel {
             }
         }
     }
-    
-    // Post sayısı (TableView için)
+
     func numberOfPosts() -> Int {
         return posts.count
     }
     
-    // Belirli bir post'u getir
+    // Get a specific post at index
     func post(at index: Int) -> Post? {
         guard index < posts.count else { return nil }
         return posts[index]
     }
-    
-    
 }

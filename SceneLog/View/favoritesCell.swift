@@ -17,7 +17,7 @@ class favoritesCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         
-        // gorsel ayarlar
+       
         favoriteImage.layer.cornerRadius = 8
         favoriteImage.clipsToBounds = true
         favoriteImage.contentMode = .scaleAspectFit

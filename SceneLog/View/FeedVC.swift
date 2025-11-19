@@ -11,12 +11,12 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     
     @IBOutlet weak var feedTable: UITableView!
     
-    // ViewModel instance'ı
+ 
     private let viewModel = FeedViewModel()
     
    
     
-    // Refresh Control
+    
     private let refreshControl = UIRefreshControl()
     
     override func viewDidLoad() {
@@ -26,11 +26,10 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
         feedTable.dataSource = self
         feedTable.separatorStyle = .none
         
-        // Daha koyu ve modern arka plan
+        
         view.backgroundColor = UIColor(white: 0.05, alpha: 1)
         feedTable.backgroundColor = UIColor(white: 0.05, alpha: 1)
-        
-        // TableView'e padding ekle
+      
         feedTable.contentInset = UIEdgeInsets(top: 8, left: 0, bottom: 8, right: 0)
         
         setupRefreshControl()
@@ -41,7 +40,7 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        // Ekran her göründüğünde postları yenile
+       
         loadPosts()
     }
     
@@ -77,7 +76,7 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
         }
     }
     
-    // MARK: - TableView DataSource
+   
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         let count = viewModel.numberOfPosts()
@@ -95,9 +94,9 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = feedTable.dequeueReusableCell(withIdentifier: "Cell", for: indexPath) as! FeedCell
         
-        // ViewModel'den post al
+
         if let post = viewModel.post(at: indexPath.row) {
-            cell.configure(with: post) // Cell'i configure et
+            cell.configure(with: post)
         }
         
         cell.backgroundColor = .clear
@@ -118,7 +117,7 @@ class FeedVC: UIViewController, UITableViewDataSource, UITableViewDelegate {
     func showEmptyState() {
         if emptyStateLabel == nil {
             let label = UILabel()
-            label.text = "🎬 Henüz post yok\n\nİlk film yorumunu sen paylaş!"
+            label.text = "🎬 No posts yet\n\nBe the first to share your movie review!"
             label.textAlignment = .center
             label.textColor = UIColor(white: 0.5, alpha: 1)
             label.numberOfLines = 0

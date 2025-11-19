@@ -1,14 +1,13 @@
 //
-//  SceneLogTests.swift
+//  FavoritesManagerTests.swift
 //  SceneLogTests
 //
-//  Created by Metehan Gündüz on 27.10.2025.
+//  Created by Metehan Gündüz on 19.11.2025.
 //
 
 import XCTest
-@testable import SceneLog
 
-final class SceneLogTests: XCTestCase {
+final class FavoritesManagerTests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

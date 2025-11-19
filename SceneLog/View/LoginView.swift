@@ -35,25 +35,25 @@ class LoginView: UIViewController {
     }
     
     private func setupUI() {
-        // Background
+        
         view.backgroundColor = UIColor(red: 0.05, green: 0.05, blue: 0.05, alpha: 1.0)
         
-        // Main Label
+       
         mainLabel.font = UIFont.systemFont(ofSize: 65, weight: .bold)
         mainLabel.textColor = UIColor(red: 1.0, green: 0.3, blue: 0.3, alpha: 1.0)
         
-        // Segment Control
+  
         setupSegmentControl()
         
-        // Text Fields
+   
         setupTextField(emailText, placeholder: "Email")
         setupTextField(passwordText, placeholder: "Password", isSecure: true)
         setupTextField(confirmpasswordText, placeholder: "Confirm Password", isSecure: true)
         
-        // Action Button
+
         setupActionButton()
         
-        // Google Button
+  
         setupGoogleButton()
     }
     
@@ -61,7 +61,7 @@ class LoginView: UIViewController {
         loginSegment.backgroundColor = UIColor(white: 0.15, alpha: 1.0)
         loginSegment.selectedSegmentTintColor = UIColor(red: 1.0, green: 0.3, blue: 0.3, alpha: 1.0)
         
-        // Text attributes
+ 
         let normalAttributes: [NSAttributedString.Key: Any] = [
             .foregroundColor: UIColor.white,
             .font: UIFont.systemFont(ofSize: 16, weight: .medium)
@@ -87,7 +87,7 @@ class LoginView: UIViewController {
         tf.clipsToBounds = true
         tf.isSecureTextEntry = isSecure
         
-        // Border
+  
         tf.layer.borderWidth = 1.5
         tf.layer.borderColor = UIColor(white: 0.25, alpha: 1.0).cgColor
         

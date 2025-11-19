@@ -10,7 +10,7 @@ import Firebase
 import FirebaseAuth
 import FirebaseFirestore
 
-class FirebaseService {
+class FirebaseService : FirebaseServiceProtocol {
     
     static let shared = FirebaseService()
     private init() {}

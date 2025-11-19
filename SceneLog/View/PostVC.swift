@@ -42,25 +42,24 @@ class PostVC: UIViewController {
     }
     private func checkAndCreateUserIfNeeded() {
         guard let userId = FirebaseService.shared.getCurrentUserId() else {
-            print("⚠️ Kullanıcı giriş yapmamış")
+            print("⚠️ User is not logged in")
             return
         }
         
         guard let email = Auth.auth().currentUser?.email else {
-            print("⚠️ Email bulunamadı")
+            print("⚠️ Email not found")
             return
         }
         
-        // User var mı kontrol et
+        // Check if user exists
         FirebaseService.shared.fetchUser(userId: userId) { result in
             switch result {
             case .success(let user):
-                print("✅ User mevcut: \(user.userName)")
+                print("✅ User already exists: \(user.userName)")
                 
             case .failure:
-                // User yoksa oluştur
-                print("⚠️ User bulunamadı, oluşturuluyor...")
-               
+                // User not found → create it
+                print("⚠️ User not found, creating a new profile...")
                 
                 let googleName = Auth.auth().currentUser?.displayName ?? "User"
                 
@@ -71,33 +70,34 @@ class PostVC: UIViewController {
                 ) { createResult in
                     switch createResult {
                     case .success:
-                        print("✅ User başarıyla oluşturuldu!")
+                        print("✅ User successfully created!")
                         DispatchQueue.main.async {
-                            self.showAlert(message: "Profil oluşturuldu! Artık post paylaşabilirsiniz.")
+                            self.showAlert(message: "Profile created! You can now share posts.")
                         }
                     case .failure(let error):
-                        print("❌ User oluşturulamadı: \(error)")
+                        print("❌ Failed to create user: \(error)")
                     }
                 }
             }
         }
     }
+
     
     func setupUI() {
         view.backgroundColor = UIColor(white: 0.08, alpha: 1)
         
-        // Poster ayarları
+     
         postImage.layer.cornerRadius = 10
         postImage.clipsToBounds = true
         postImage.contentMode = .scaleAspectFit
         postImage.backgroundColor = .clear
         
-        // Label ayarları
-        postMovieLabel.text = "Bir film seçin"
+      
+        postMovieLabel.text = "Choose a movie"
         postMovieLabel.textColor = .white
         postMovieLabel.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
         
-        // Slider ayarları
+
         rateBar.minimumValue = 0
         rateBar.maximumValue = 10
         rateBar.value = 5
@@ -127,7 +127,7 @@ class PostVC: UIViewController {
     
     func setupCommentTextView() {
         postComment.delegate = self
-        postComment.text = "Yorumunuzu yazın..."
+        postComment.text = "Write your comment..."
         postComment.textColor = .lightGray
         postComment.backgroundColor = UIColor(white: 0.15, alpha: 1)
         postComment.layer.cornerRadius = 8
@@ -166,7 +166,7 @@ class PostVC: UIViewController {
                     self?.searchTableView.isHidden = self?.viewModel.searchResults.isEmpty ?? true
                     self?.searchTableView.reloadData()
                 case .failure(let error):
-                    print("Arama hatası: \(error)")
+                    print("Search error: \(error)")
                 }
             }
         }
@@ -178,7 +178,7 @@ class PostVC: UIViewController {
         searchPostMovie.text = movie.title
         searchTableView.isHidden = true
         
-        // Poster yükle
+      
         if let posterURL = movie.posterURL {
             loadImage(from: posterURL)
         }
@@ -200,21 +200,21 @@ class PostVC: UIViewController {
         
         // Validasyon
         guard viewModel.selectedMovie != nil else {
-            showAlert(message: "Lütfen bir film seçin")
+            showAlert(message: "Please choose a movie")
             return
         }
         
         guard let commentText = postComment.text,
-              commentText != "Yorumunuzu yazın...",
+              commentText != "Write your comment...",
               !commentText.trimmingCharacters(in: .whitespaces).isEmpty else {
-            showAlert(message: "Lütfen bir yorum yazın")
+            showAlert(message: "Please write a comment.")
             return
         }
         
         let rating = Double(rateBar.value)
         
-        // Loading göster
-        let alert = UIAlertController(title: nil, message: "Paylaşılıyor...", preferredStyle: .alert)
+        // Show posting...
+        let alert = UIAlertController(title: nil, message: "Posting...", preferredStyle: .alert)
         let loadingIndicator = UIActivityIndicatorView(frame: CGRect(x: 10, y: 5, width: 50, height: 50))
         loadingIndicator.hidesWhenStopped = true
         loadingIndicator.style = .medium
@@ -228,30 +228,31 @@ class PostVC: UIViewController {
                 alert.dismiss(animated: true) {
                     switch result {
                     case .success(let postId):
-                        print("Post başarıyla oluşturuldu: \(postId)")
-                        self?.showAlert(message: "Post başarıyla paylaşıldı!") {
+                        print("Post successfully created: \(postId)")
+                        self?.showAlert(message: "Post shared successfully!") {
                             self?.resetForm()
-                            // Feed'e dön (TabBar varsa)
+                            // Return to Feed (if using TabBar)
                             self?.tabBarController?.selectedIndex = 0
                             self?.dismiss(animated: true)
                         }
-                        
+
                     case .failure(let error):
-                        self?.showAlert(message: "Post paylaşılamadı: \(error.localizedDescription)")
+                        self?.showAlert(message: "Post could not be shared: \(error.localizedDescription)")
                     }
+
                 }
             }
         }
     }
     
     @IBAction func sliderChanged(_ sender: UISlider) {
-        // 0.5 adım yuvarlama
+     
            let steppedValue = round(sender.value * 2) / 2
            sender.value = steppedValue
 
            
        
-        let fullStars = Int(steppedValue/2)          // tam sayı kadar yıldız
+        let fullStars = Int(steppedValue/2)
         
         
         var starText = String(repeating: "⭐️", count: fullStars)
@@ -261,23 +262,23 @@ class PostVC: UIViewController {
         // Label update
         ratingLabel.text = "\(starText)  \(steppedValue)"
 
-           // Haptic feedback (her adımda tık hissi)
+        
            let generator = UIImpactFeedbackGenerator(style: .light)
            generator.impactOccurred()
     }
     func resetForm() {
         viewModel.selectedMovie = nil
         searchPostMovie.text = ""
-        postMovieLabel.text = "Bir film seçin"
+        postMovieLabel.text = "Choose a movie"
         postImage.image = nil
         rateBar.value = 5
-        postComment.text = "Yorumunuzu yazın..."
+        postComment.text = "Write your comment..."
         postComment.textColor = .lightGray
     }
     
     func showAlert(message: String, completion: (() -> Void)? = nil) {
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Tamam", style: .default) { _ in
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
             completion?()
         })
         present(alert, animated: true)
@@ -323,7 +324,7 @@ extension PostVC: UITextFieldDelegate {
 extension PostVC: UITextViewDelegate {
     
     func textViewDidBeginEditing(_ textView: UITextView) {
-        if textView.text == "Yorumunuzu yazın..." {
+        if textView.text == "Write your comment..." {
             textView.text = ""
             textView.textColor = .white
         }
@@ -331,7 +332,7 @@ extension PostVC: UITextViewDelegate {
     
     func textViewDidEndEditing(_ textView: UITextView) {
         if textView.text.isEmpty {
-            textView.text = "Yorumunuzu yazın..."
+            textView.text = "Write your comment..."
             textView.textColor = .lightGray
         }
     }
